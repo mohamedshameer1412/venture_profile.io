@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Deep Aspects Inauguration</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- FontAwesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+    <!-- AOS Animation -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #fafafa;
+            color: #222;
+            line-height: 1.6;
+            min-height: 100vh;
+            position: relative;
+            padding-bottom: 100px;
+            overflow-x: hidden !important;
+        }
+
+        #particles-js {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            top: 0;
+            left: 0;
+        }
+
+        #countdown {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            font-size: clamp(2rem, 6vw, 4rem);
+            font-weight: 800;
+            color: #ffcc00;
+            letter-spacing: 4px;
+            animation: subtleGlow 1.5s infinite alternate;
+            text-align: center;
+            padding: 20px;
+            user-select: none;
+        }
+
+        @keyframes subtleGlow {
+            from {
+                text-shadow: 0 0 5px #ffcc00;
+            }
+
+            to {
+                text-shadow: 0 0 15px #ffcc00;
+            }
+        }
+
+        #main {
+            display: none;
+            max-width: 900px;
+            margin: auto;
+            animation: fadeIn 2s ease-in-out;
+            padding: 3% ;
+            background: #fff;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .logo {
+            width: 120px;
+            margin-bottom: 20px;
+        }
+
+        .title {
+            font-size: clamp(2rem, 6vw, 3rem);
+            font-weight: 800;
+            margin-bottom: 15px;
+            background: linear-gradient(90deg, #ffcc00, #ffaa00);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .typing-container {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .typing-container p {
+            font-size: 1.2rem;
+            font-weight: 500;
+            white-space: nowrap;
+            overflow: hidden;
+            display: inline-block;
+            border-right: 2px solid #ffcc00;
+            animation: typing 6s steps(50, end), blink 0.75s step-end infinite;
+            margin-top: 10px;
+        }
+
+        @keyframes typing {
+            from {
+                width: 0;
+            }
+
+            to {
+                width: 100%;
+            }
+        }
+
+        @keyframes blink {
+            50% {
+                border-color: transparent;
+            }
+        }
+
+        .description {
+            margin-top: 25px;
+            font-size: 1rem;
+            line-height: 1.7;
+            color: #333;
+            text-align: justify;
+            padding: 0 10px;
+        }
+
+        .description-list {
+            font-size: 1rem;
+            line-height: 1.7;
+            color: #333;
+            padding-left: 1.2rem;
+            max-width: 600px;
+            margin: 20px auto;
+        }
+
+        .description-list li {
+            margin-bottom: 1rem;
+            text-align: justify;
+        }
+
+        .contact-buttons {
+            margin-top: 35px;
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            flex-wrap: wrap;
+        }
+
+        .contact-buttons a {
+            color: #ffcc00;
+            font-size: 1.6rem;
+            transition: color 0.3s ease;
+            border: 2px solid #ffcc00;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 0 8px rgba(255, 204, 0, 0.6);
+        }
+
+        .contact-buttons a:hover,
+        .contact-buttons a:focus {
+            color: #ffaa00;
+            border-color: #ffaa00;
+            box-shadow: 0 0 14px rgba(255, 170, 0, 0.9);
+            text-decoration: none;
+            outline: none;
+        }
+
+        footer {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: #fff;
+            padding: 15px 10px;
+            font-size: 0.85rem;
+            color: #777;
+            text-align: center;
+            border-top: 1px solid rgba(0, 0, 0, 0.1);
+            user-select: none;
+            box-shadow: 0 -1px 6px rgba(0, 0, 0, 0.05);
+            z-index: 10;
+        }
+
+        @media(max-width:768px) {
+            .typing-container p {
+                font-size: 1rem;
+            }
+
+            .description {
+                font-size: 0.95rem;
+            }
+
+            .contact-buttons a {
+                width: 45px;
+                height: 45px;
+                font-size: 1.4rem;
+            }
+        }
+
+        #whiteScreen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: white;
+            z-index: 9999;
+            display: none;
+            animation: fadeOut 2s forwards;
+        }
+
+        @keyframes fadeOut {
+            0% {
+                opacity: 1;
+            }
+
+            100% {
+                opacity: 0;
+                visibility: hidden;
+            }
+        }
+
+        #ribbon {
+            z-index: 9998;
+            display: block;
+            position: absolute;
+            top: 50%;
+            left: 0;
+            width: 100vw;
+            transform: translateY(-50%);
+            background: pink;
+            cursor: pointer;
+        }
+
+        #ribbon .bow {
+            z-index: 9999;
+            left: 50%;
+            top: 50%;
+            position: absolute;
+            width: 20rem;
+            height: 10rem;
+            background-image: url(https://pics.clipartpng.com/midle/Beautiful_Red_Bow_PNG_Clipart-518.png);
+            background-repeat: no-repeat;
+            background-size: contain;
+            background-position: center;
+            transform: translate(-50%, -50%);
+        }
+
+        #ribbon .bow.hide {
+            z-index: 0;
+            transition: transform 2s ease-in-out, opacity .1s ease 2s;
+            transform: translateY(-2000rem) rotate(360deg);
+            opacity: 0;
+            transform-origin: top left;
+        }
+
+        #ribbon .ribbon--r,
+        #ribbon .ribbon--l {
+            z-index: 0;
+            position: absolute;
+            background-color: #a7002c;
+            width: 50vw;
+            height: 1.5rem;
+        }
+
+        #ribbon .ribbon--r {
+            right: 0;
+        }
+
+        #ribbon .ribbon--r.hide {
+            transition: transform 5s ease-in-out;
+            transform: translateX(1000rem) rotate(90deg);
+            transform-origin: bottom right;
+        }
+
+        #ribbon .ribbon--l {
+            left: 0;
+        }
+
+        #ribbon .ribbon--l.hide {
+            transition: transform 5s ease-in-out;
+            transform: translateX(-1000rem) rotate(-90deg);
+            transform-origin: bottom left;
+        }
+
+        #imgFollow {
+            z-index: 10000;
+            transform: rotate(0deg);
+            width: 5rem;
+            position: absolute;
+            display: none;
+            pointer-events: none;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div id="whiteScreen"></div>
+
+    <!-- Ribbon Ceremony -->
+    <div id="ribbon">
+        <div class="ribbon bow"></div>
+        <div class="ribbon ribbon--l"></div>
+        <div class="ribbon ribbon--r"></div>
+    </div>
+
+    <img id="imgFollow" src="https://upload.wikimedia.org/wikipedia/commons/7/74/Scissors_icon_black.svg"
+        alt="Scissors" />
+
+    <!-- Particles Background -->
+    <div id="particles-js"></div>
+
+    <!-- Countdown -->
+    <div id="countdown" aria-live="polite" aria-atomic="true" role="timer">00:00:10</div>
+
+    <!-- Main Section -->
+    <section id="main" data-aos="zoom-in" tabindex="-1" aria-label="Main content after countdown" class="my-5">
+        <img src="da.png" alt="Deep Aspects Logo" class="logo" />
+        <h1 class="title">Deep Aspects</h1>
+        <div class="typing-container" aria-live="polite" aria-atomic="true"></div>
+
+        <div class="description" data-aos="fade-up">
+            <ul class="description-list">
+                <li>Welcome to <b>Deep Aspects</b> – a venture dedicated to educating in technology and building
+                    innovative projects that shape the future.</li>
+                <li>Our mission is to transform raw ideas into impactful solutions, combining creativity, innovation,
+                    and technical excellence.</li>
+                <li>From learning to development, we empower individuals and businesses to grow with technology.</li>
+            </ul>
+        </div>
+
+        <div class="contact-buttons" aria-label="Contact links">
+            <a class="text-decoration-none" href="https://www.instagram.com/deep_aspects_360" target="_blank"
+                rel="noopener" aria-label="Instagram">
+                <i class="fab fa-instagram"></i>
+            </a>
+            <a class="text-decoration-none" href="https://wa.me/6380652935" target="_blank" rel="noopener"
+                aria-label="WhatsApp">
+                <i class="fab fa-whatsapp"></i>
+            </a>
+            <a class="text-decoration-none" href="mailto:deep.aspects@gmail.com" aria-label="Email">
+                <i class="fas fa-envelope"></i>
+            </a>
+        </div>
+    </section>
+
+    <footer>© 2025 Deep Aspects | Educating Tech & Developing Projects</footer>
+
+    <!-- Instagram Modal -->
+    <div class="modal fade" id="instagramModal" tabindex="-1" aria-labelledby="instagramModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content rounded-4 shadow-lg">
+                <div class="modal-header border-0">
+                    <h5 class="modal-title" id="instagramModalLabel">Follow us on Instagram</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body p-0">
+                    <iframe src="https://www.instagram.com/deep_aspects_360/embed" allowtransparency="true"
+                        style="width:100%; height:500px; border:none; border-radius:0 0 15px 15px;"
+                        title="Deep Aspects Instagram" loading="lazy"></iframe>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/particles.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            AOS.init();
+
+            const ribbon = document.getElementById("ribbon");
+            const imgFollow = document.getElementById("imgFollow");
+            const whiteScreen = document.getElementById("whiteScreen");
+            const countdown = document.getElementById("countdown");
+            const main = document.getElementById("main");
+            const instagramModal = new bootstrap.Modal(document.getElementById("instagramModal"));
+
+            countdown.style.display = "none";
+
+            function startCountdown(seconds = 10) {
+                let targetTime = new Date().getTime() + seconds * 1000;
+                const interval = setInterval(() => {
+                    const now = new Date().getTime();
+                    const distance = targetTime - now;
+                    const hrs = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                    const mins = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+                    const secs = Math.floor((distance % (1000 * 60)) / 1000);
+                    countdown.textContent = String(hrs).padStart(2, '0') + ":" + String(mins).padStart(2, '0') + ":" + String(secs).padStart(2, '0');
+                    if (distance < 0) {
+                        clearInterval(interval);
+                        countdown.style.display = "none";
+                        main.style.display = "block";
+                        main.focus();
+                        setTimeout(() => { instagramModal.show(); launchConfetti(); }, 6000);
+                    }
+                }, 1000);
+            }
+
+            // Typing Effect
+            const typingContainer = document.querySelector(".typing-container");
+            if (typingContainer) {
+                const p1 = document.createElement("p"); p1.className = "typing typing-first"; p1.style.color = "#ffaa00"; p1.textContent = "Turning Ideas into Impact";
+                const p2 = document.createElement("p"); p2.className = "typing typing-second"; p2.textContent = "Inaugurating Our Tech Journey";
+                typingContainer.appendChild(p1); typingContainer.appendChild(document.createElement("br")); typingContainer.appendChild(p2);
+            }
+
+            // Particles.js
+            if (window.particlesJS) {
+                particlesJS("particles-js", { particles: { number: { value: 80 }, size: { value: 2 }, move: { speed: 1 }, line_linked: { enable: false }, color: { value: "#ffcc00" }, opacity: { value: 0.4 } }, interactivity: { events: { onhover: { enable: true, mode: "repulse" } } } });
+            }
+
+            // Scissors follow mouse/touch
+            function moveScissors(x, y) { imgFollow.style.left = `${x + 10}px`; imgFollow.style.top = `${y - 20}px`; }
+            document.addEventListener("mousemove", (e) => moveScissors(e.pageX, e.pageY));
+            document.addEventListener("touchmove", (e) => { moveScissors(e.touches[0].pageX, e.touches[0].pageY); }, { passive: true });
+            ribbon.addEventListener("mouseenter", () => imgFollow.style.display = "block");
+            ribbon.addEventListener("mouseleave", () => imgFollow.style.display = "none");
+            ribbon.addEventListener("touchstart", () => imgFollow.style.display = "block");
+
+            // Ribbon cut
+            const cutRibbon = () => {
+                document.querySelector(".ribbon--l")?.classList.add("hide");
+                document.querySelector(".ribbon--r")?.classList.add("hide");
+                document.querySelector(".bow")?.classList.add("hide");
+                imgFollow.style.display = "none";
+                confetti({ particleCount: 300, spread: 100, origin: { y: 0.6 } });
+                whiteScreen.style.display = "block";
+                countdown.style.display = "flex";
+                setTimeout(() => { whiteScreen.style.display = "none"; ribbon.style.display = "none"; startCountdown(10); }, 2000);
+            }
+            ribbon.addEventListener("click", cutRibbon);
+            ribbon.addEventListener("touchstart", cutRibbon);
+
+            // Confetti
+            function launchConfetti() { const duration = 6 * 1000; const end = Date.now() + duration; (function frame() { confetti({ particleCount: 5, angle: 60, spread: 55, origin: { x: 0 } }); confetti({ particleCount: 5, angle: 120, spread: 55, origin: { x: 1 } }); if (Date.now() < end) requestAnimationFrame(frame); })(); }
+        });
+    </script>
+
+</body>
+
+</html>
