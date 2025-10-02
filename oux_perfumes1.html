@@ -231,6 +231,13 @@
       max-width: 600px;
       margin: 20px auto;
     }
+
+     @media (max-width: 600px) {
+      .line-break::before {
+        content: "";
+        display: block;
+      }
+    }
   </style>
 </head>
 
@@ -381,7 +388,7 @@
       const firstLine = document.createElement("p");
       firstLine.className = "typing typing-first";
       firstLine.style.color = "#ffffff"; // white text for purple background
-      firstLine.textContent = "Define Your Aura";
+      firstLine.innerHTML = "<h5 class='fw-bold'> Define Your Aura </h5>";
 
       const secondLine = document.createElement("p");
       secondLine.className = "typing typing-second";
@@ -389,7 +396,8 @@
       secondLine.style.color = "#3d0a5c"; // soft purple-white for subtle contrast
       secondLine.style.borderRadius = "50px";
       secondLine.style.padding = "10px 30px";
-      secondLine.textContent = "Unveiling Our Signature Fragrance Journey";
+      secondLine.style.wordBreak = 'break-word';
+      secondLine.innerHTML = "Unveiling Our <span class='line-break'>Signature</span> Fragrance Journey";
 
       // Start both inline-block so they appear side-by-side
       firstLine.style.display = "inline-block";
